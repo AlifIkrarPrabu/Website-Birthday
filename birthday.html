@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selamat Ulang Tahun, Sayangku! 🎉</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎈</text></svg>">
+</head>
+<body class="birthdaypage">
+
+    <audio id="background-music" loop>
+        <source src="music.mp3" type="audio/mpeg">
+        Browser Anda tidak mendukung elemen audio.
+    </audio>
+
+    <div class="container">
+        <div class="balloon balloon-1">🎈</div>
+        <div class="balloon balloon-2">🥳</div>
+        <div class="balloon balloon-3">💖</div>
+        <div class="confetti confetti-1">✨</div>
+        <div class="confetti confetti-2">⭐</div>
+        
+        <header>
+            <h1 class="fade-in">From Alif To Adin</h1>
+        </header>
+
+        <main>
+            <button id="music-toggle" class="music-button-large slide-in-top-slow">
+                <span>▶️ Nyalain dulu lagunya biar romantis</span>
+            </button>
+            
+            <h2 class="name-highlight slide-in-top">Selamat Ulang Tahun, Adinda Putri Larasati!</h2>
+            
+            <section class="message-card slide-in-bottom">
+                <p>Selamat ulang tahun, pendamping jalan sepi dan ramai. Tepat hari ini kamu bertambah usia, karena itu artinya kita punya lebih banyak bab cerita untuk ditulis berdua. Teruslah bersinar, ada Alif di sini</p>
+                
+                <div class="photo-section left">
+                    <img src="foto1.jpg" alt="Kenangan Manis Bersamamu" class="birthday-photo">
+                </div>
+                
+                <p>hanya berharap semua yang terbaik datang padamu. Semoga panjang umur, sehat selalu, dan semua impian tercapai.</p>
+                
+                <div class="photo-section right">
+                    <img src="foto2.jpg" alt="Cinta Sejati" class="birthday-photo">
+                </div>
+                
+                <p>Rasanya menyenangkan merayakan hari di mana kamu hadir. Terima kasih sudah menjadi garis senja yang tenang dalam hiruk-pikuk hidupku. Aku bersemangat untuk melihat keajaiban apa lagi yang akan kamu lakukan tahun ini, dan aku akan selalu jadi penonton terbaikmu.</p>
+                <div class="photo-section right">
+                    <img src="foto3.jpg" alt="Cinta Sejati" class="birthday-photo">
+                </div>
+                <p>Kamu membuat hal-hal kecil terasa besar dan hal-hal sulit terasa mungkin.Aku senang bisa berbagi cerita dan tawa denganmu di tahun-tahun mendatang.</p>
+
+                <div class="photo-section right">
+                    <img src="foto4.jpg" alt="Cinta Sejati" class="birthday-photo">
+                </div>
+                <p>Kamu adalah puisi yang kubaca berulang-ulang, dan aku bangga menjadi penonton di setiap langkahmu. Teruslah berkreasi.</p>
+            </section>
+        </main>
+
+        <footer>
+            <p class="fade-in-slow">Penggemar Kamu,</p>
+            <p class="signature fade-in-slow">Alif Ikrar Prabu</p>
+        </footer>
+    </div>
+    
+    <script>
+        const music = document.getElementById('background-music');
+        const musicToggle = document.getElementById('music-toggle');
+        let isPlaying = false;
+
+        musicToggle.addEventListener('click', function() {
+            if (isPlaying) {
+                // Hentikan musik
+                music.pause();
+                musicToggle.innerHTML = '<span>▶️ Putar Lagu Ulang Tahun</span>';
+                isPlaying = false;
+            } else {
+                // Mainkan musik
+                music.play().then(() => {
+                    musicToggle.innerHTML = '<span>⏸️ Hentikan Musik</span>';
+                    isPlaying = true;
+                }).catch(function(error) {
+                    // Beri tahu pengguna jika pemutaran gagal
+                    alert("Maaf, browser memblokir pemutaran musik. Coba sentuh layar/klik di tempat lain lalu putar kembali.");
+                    console.log(error);
+                });
+            }
+        });
+    </script>
+</body>
+</html>
